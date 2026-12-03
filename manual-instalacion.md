@@ -67,7 +67,7 @@ Debe escuchar en `172.16.10.74:3306`, no solo en `127.0.0.1:3306`.
 
 ### 4.3 Base de datos, tabla y usuario remoto
 
-Copiar `database/ftpdb.sql` al servidor o ejecutar sus instrucciones desde la consola `sudo mariadb`. Antes de ejecutarlo, sustituir `CAMBIAR_POR_UNA_CLAVE_LARGA` por una contraseña propia. La misma contraseña se configura después en `/etc/proftpd/sql.conf` del servidor FTP. No incluir la contraseña real en Git.
+Copiar `ftpdb.sql` al servidor o ejecutar sus instrucciones desde la consola `sudo mariadb`. Antes de ejecutarlo, sustituir `CAMBIAR_POR_UNA_CLAVE_LARGA` por una contraseña propia. La misma contraseña se configura después en `/etc/proftpd/sql.conf` del servidor FTP. No incluir la contraseña real en Git.
 
 La cuenta queda definida como `'proftpd'@'172.16.8.20'` y recibe únicamente `SELECT` y `UPDATE` sobre `ftpdb.ftpusers`.
 
@@ -147,7 +147,7 @@ Guardar una copia del original:
 sudo cp /etc/proftpd/proftpd.conf /etc/proftpd/proftpd.conf.orig
 ```
 
-Copiar `config/proftpd.conf` a `/etc/proftpd/proftpd.conf`. Revisar especialmente:
+Copiar `proftpd.conf` a `/etc/proftpd/proftpd.conf`. Revisar especialmente:
 
 - `MasqueradeAddress`: debe contener la IP pública actual del servidor FTP.
 - `PassivePorts`: debe coincidir con las reglas de `FTP-SG`.
@@ -157,10 +157,10 @@ La directiva `CreateHome on 755 dirmode 755 NoRootPrivs` se utilizó para que la
 
 ### 5.5 Configuración SQL
 
-Copiar `config/sql.conf.example` a `/etc/proftpd/sql.conf`:
+Copiar `sql.conf.example` a `/etc/proftpd/sql.conf`:
 
 ```bash
-sudo cp config/sql.conf.example /etc/proftpd/sql.conf
+sudo cp sql.conf.example /etc/proftpd/sql.conf
 sudo nano /etc/proftpd/sql.conf
 ```
 
@@ -192,7 +192,7 @@ sudo install -o root -g ftpgroup -m 640 /etc/ssl/private/proftpd.key /etc/proftp
 sudo install -o root -g root -m 644 /etc/ssl/certs/proftpd.crt /etc/proftpd/tls/proftpd.crt
 ```
 
-El bloque `<IfModule mod_tls.c>` de `config/proftpd.conf` activa FTPS explícito, TLS 1.2/1.3 y `TLSRequired on`. `TLSOptions NoSessionReuseRequired` se añadió para que FileZilla pudiera abrir el canal de datos; esta opción relaja el requisito de reutilización de sesión TLS.
+El bloque `<IfModule mod_tls.c>` de `proftpd.conf` activa FTPS explícito, TLS 1.2/1.3 y `TLSRequired on`. `TLSOptions NoSessionReuseRequired` se añadió para que FileZilla pudiera abrir el canal de datos; esta opción relaja el requisito de reutilización de sesión TLS.
 
 El certificado es autofirmado, así que el cliente debe validar/aceptar la excepción de certificado según la política del aula.
 
