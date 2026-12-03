@@ -1,0 +1,17 @@
+# Plantilla SQL para ProFTPD. La provision crea /etc/proftpd/sql.conf
+# con la contrasena real de laboratorio y permisos 600.
+# Para configuracion manual, sustituir el marcador antes de utilizarla.
+
+<IfModule mod_sql.c>
+    SQLEngine on
+    SQLBackend mysql
+    SQLAuthenticate users
+    SQLAuthTypes Crypt
+    SQLConnectInfo ftpdb@192.168.56.20:3306 proftpd CAMBIAR_POR_LA_CLAVE_DE_BD
+    SQLUserInfo ftpusers userid passwd uid gid homedir shell
+    SQLUserWhereClause "enabled = 1"
+    SQLMinID 1000
+    SQLLogFile /var/log/proftpd/sql.log
+    SQLNamedQuery updatecount UPDATE "login_count = login_count + 1, last_login = NOW() WHERE userid = '%u'" ftpusers
+    SQLLog PASS updatecount
+</IfModule>
