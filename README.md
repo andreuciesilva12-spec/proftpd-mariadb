@@ -13,11 +13,11 @@ Ambas instancias deben pertenecer a la misma VPC. Las IP públicas de EC2 pueden
 
 ## Qué incluye
 
-- `manual/manual-instalacion.md`: instalación, configuración, pruebas y resolución de problemas.
-- `config/proftpd.conf`: configuración principal utilizada, con usuarios virtuales SQL, jaula por directorio, modo pasivo y FTPS explícito obligatorio.
-- `config/sql.conf.example`: plantilla de conexión a MariaDB. Hay que sustituir el marcador de contraseña antes de instalarla.
-- `config/modules.conf.fragment`: directivas `LoadModule` que deben estar activas en `/etc/proftpd/modules.conf`.
-- `database/ftpdb.sql`: creación de la base de datos, tabla y usuario remoto de MariaDB.
+manual-instalacion.md
+proftpd.conf
+sql.conf.example
+modules.conf.fragment
+ftpdb.sql
 
 ## Características verificadas
 
@@ -43,4 +43,4 @@ Usa los marcadores de `sql.conf.example` y `ftpdb.sql` y sustituye los valores �
 
 ## Puesta en marcha
 
-Sigue el documento [`manual/manual-instalacion.md`](manual/manual-instalacion.md). Los comandos están adaptados al direccionamiento usado en esta práctica; si se recrea en otra VPC, cambia las IP privadas y reglas de red en todos los lugares indicados.
+Sigue el documento [manual-instalacion.md](manual-instalacion.md). Los comandos están adaptados al direccionamiento usado en esta práctica; si se recrea en otra VPC, cambia las IP privadas y reglas de red en todos los lugares indicados.
