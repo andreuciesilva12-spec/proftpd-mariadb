@@ -1,0 +1,21 @@
+# Plantilla SQL para ProFTPD. Copiar a /etc/proftpd/sql.conf
+# y sustituir CAMBIAR_POR_LA_CLAVE_DE_BD por la contraseña real.
+# No publicar nunca el fichero real con la contraseña.
+
+<IfModule mod_sql.c>
+    SQLEngine on
+    SQLBackend mysql
+    SQLAuthenticate users
+    SQLAuthTypes Crypt
+
+    SQLConnectInfo ftpdb@172.16.10.74:3306 proftpd CAMBIAR_POR_LA_CLAVE_DE_BD
+
+    SQLUserInfo ftpusers userid passwd uid gid homedir shell
+    SQLUserWhereClause "enabled = 1"
+    SQLMinID 1000
+
+    SQLLogFile /var/log/proftpd/sql.log
+
+    SQLNamedQuery updatecount UPDATE "login_count = login_count + 1, last_login = NOW() WHERE userid = '%u'" ftpusers
+    SQLLog PASS updatecount
+</IfModule>

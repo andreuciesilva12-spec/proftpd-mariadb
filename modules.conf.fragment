@@ -1,0 +1,5 @@
+# Asegurarse de que estas directivas están activas (sin #)
+# en /etc/proftpd/modules.conf. No duplique directivas si ya existen.
+LoadModule mod_sql.c
+LoadModule mod_sql_mysql.c
+LoadModule mod_tls.c
