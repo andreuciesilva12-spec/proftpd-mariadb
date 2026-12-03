@@ -1,46 +1,36 @@
-# ProFTPD + MariaDB en AWS
+# ProFTPD + MariaDB
 
-Práctica de Servicios en Red: servidor FTP ProFTPD con autenticación de usuarios virtuales almacenados en MariaDB en una segunda instancia Ubuntu.
+Repositorio de la práctica de Servicios en Red: servidor FTP ProFTPD con autenticación de usuarios virtuales almacenados en MariaDB en una segunda máquina.
 
-## Escenario utilizado
+## Laboratorio local con Vagrant (preparación de examen)
 
-| Equipo | Función | IP privada | IP pública observada durante la práctica |
-|---|---|---:|---:|
-| FTP-Server | ProFTPD + mod_sql + mod_tls | `172.16.8.20` | IP pública/Elastic IP asignada al desplegar |
-| MariaDB-Server | MariaDB | `172.16.10.74` | No necesaria para las conexiones entre servidores |
+Para reproducir la práctica sin AWS se incluye [`vagrant-lab/`](vagrant-lab/), con un `Vagrantfile` de dos máquinas Ubuntu, scripts de provision, configuración de ProFTPD, esquema MariaDB y manual de pruebas.
 
-Ambas instancias deben pertenecer a la misma VPC. Las IP públicas de EC2 pueden cambiar al detener e iniciar las instancias. La directiva `MasqueradeAddress` debe configurarse con la IP pública actual o, preferiblemente, con una Elastic IP del servidor FTP. Por seguridad, no se publica aquí el ID de la VPC ni la IP pública de MariaDB.
+Desde la carpeta `vagrant-lab`:
 
-## Qué incluye
+```bash
+vagrant up
+```
 
-manual-instalacion.md
-proftpd.conf
-sql.conf.example
-modules.conf.fragment
-ftpdb.sql
+- FTP-Server: `192.168.56.10`.
+- MariaDB-Server: `192.168.56.20`.
+- FTP/FTPS: TCP 21; modo pasivo TCP 49152-49200.
+- El laboratorio incorpora acceso anónimo de solo lectura, usuarios virtuales en MariaDB, enjaulamiento, firewall UFW, mensaje de bienvenida y FTPS explícito obligatorio.
 
-## Características verificadas
+Consulta [`vagrant-lab/README.md`](vagrant-lab/README.md) y [`vagrant-lab/manual/manual-examen.md`](vagrant-lab/manual/manual-examen.md) para arrancar y probar el escenario.
 
-- Autenticación de los usuarios virtuales `ana` y `luis` consultando MariaDB.
-- Creación del directorio personal y confinamiento con `DefaultRoot ~`.
-- Subida de un fichero mediante FTP sin TLS durante la fase de pruebas inicial.
-- Actualización de `login_count` y `last_login` en MariaDB.
-- Deshabilitación y habilitación de un usuario mediante el campo `enabled`.
-- Captura del tráfico MySQL con `tcpdump`.
-- FTPS explícito: negociación TLS 1.3 y listado del directorio desde FileZilla.
+## Escenario AWS de la práctica anterior
 
-La transferencia de archivos (subida/descarga) mediante FTPS no se documenta como verificada. El análisis gráfico de la captura con Wireshark se omitió; sí se generó una captura `.pcap` con `tcpdump`.
+El repositorio también conserva el manual original del despliegue con dos instancias Ubuntu en AWS: `FTP-Server` con IP privada `172.16.8.20` y `MariaDB-Server` con IP privada `172.16.10.74`. Ambas máquinas deben pertenecer a la misma VPC. Las IP públicas de EC2 pueden cambiar al detener e iniciar las instancias.
 
-## Seguridad antes de publicar
+Documentación y plantillas de esa versión:
 
-Este repositorio contiene plantillas, no secretos. **No subas**:
+- [`manual-instalacion.md`](manual-instalacion.md)
+- [`proftpd.conf`](proftpd.conf)
+- [`sql.conf.example`](sql.conf.example)
+- [`modules.conf.fragment`](modules.conf.fragment)
+- [`ftpdb.sql`](ftpdb.sql)
 
-- archivos de claves privadas (`.pem`, `.key`), certificados privados o credenciales reales;
-- contraseñas de MariaDB, contraseñas personales ni hashes de usuarios;
-- capturas `.pcap` reales: el tráfico SQL puede revelar consultas y datos sensibles.
+## Seguridad
 
-Usa los marcadores de `sql.conf.example` y `ftpdb.sql` y sustituye los valores únicamente en las máquinas. La clave privada FTPS se genera directamente en el servidor.
-
-## Puesta en marcha
-
-Sigue el documento [manual-instalacion.md](manual-instalacion.md). Los comandos están adaptados al direccionamiento usado en esta práctica; si se recrea en otra VPC, cambia las IP privadas y reglas de red en todos los lugares indicados.
+En los despliegues reales no subas archivos `.pem`, claves privadas, certificados privados, contraseñas reales, hashes reales ni capturas `.pcap`. En `vagrant-lab` se publican credenciales de laboratorio explícitamente para que la práctica local se pueda reproducir; no deben reutilizarse fuera de Vagrant.
